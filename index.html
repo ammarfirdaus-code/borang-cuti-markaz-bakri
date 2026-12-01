@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permohonan Cuti Digital — PAS Kawasan Bakri</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+  :root{
+    --hijau:#16a34a; --hijau-gelap:#166534; --hijau-muda:#ecfdf3;
+    --kuning:#d97706; --biru:#2563eb; --teks:#1f2937; --kelabu:#6b7280; --garis:#e5e7eb;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Poppins',sans-serif;background:var(--hijau-muda);color:var(--teks);min-height:100vh;padding:32px 16px 64px}
+  .wrap{max-width:640px;margin:0 auto}
+  header{text-align:center;margin-bottom:24px}
+  .logo{width:96px;height:96px;border-radius:50%;background:#fff;padding:6px;box-shadow:0 6px 18px rgba(22,101,52,.15);margin-bottom:16px}
+  h1{font-size:1.9rem;font-weight:800;color:var(--hijau-gelap);letter-spacing:-.01em}
+  .sub{color:var(--hijau);font-size:.9rem;margin-top:4px}
+
+  .baki-wrap{display:none;margin:0 auto 20px;text-align:center}
+  .baki-wrap.show{display:block;animation:naik .35s ease}
+  .label-pill{display:inline-block;background:#d1fae5;color:var(--hijau-gelap);font-size:.65rem;font-weight:700;letter-spacing:.06em;padding:4px 12px;border-radius:99px;margin-bottom:12px}
+  .baki{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .baki-card{background:#fff;border-radius:12px;padding:14px 8px;box-shadow:0 4px 14px rgba(0,0,0,.05);border-bottom:4px solid var(--c)}
+  .baki-card small{display:block;font-size:.62rem;font-weight:600;color:var(--kelabu);letter-spacing:.05em}
+  .baki-card b{font-size:1.4rem;font-weight:800;color:var(--c)}
+
+  .card{background:#fff;border-radius:16px;padding:28px 32px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+  .sec{display:flex;align-items:center;gap:8px;color:var(--hijau-gelap);font-weight:600;font-size:.95rem;padding-bottom:10px;border-bottom:1px solid var(--garis);margin:6px 0 16px}
+  .sec i{color:var(--hijau)}
+  .hide{display:none}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .f{margin-bottom:18px}
+  label{display:block;font-size:.78rem;font-weight:600;margin-bottom:6px}
+  input,select,textarea{width:100%;font-family:inherit;font-size:.9rem;padding:12px 14px;border:1px solid var(--garis);border-radius:10px;background:#fff;color:var(--teks);transition:border .15s, box-shadow .15s}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.2)}
+  input[readonly]{background:#f3f4f6;color:var(--kelabu)}
+  textarea{min-height:92px;resize:vertical}
+  .hint{font-size:.72rem;color:var(--kelabu);margin-top:6px;min-height:1em}
+  .hint.err{color:#dc2626}.hint.ok{color:var(--hijau)}
+  .hari{font-size:.78rem;color:var(--hijau-gelap);background:#f0fdf4;border-radius:8px;padding:8px 12px;margin:-6px 0 18px;display:none}
+  .btn{width:100%;border:0;border-radius:10px;background:var(--hijau);color:#fff;font-family:inherit;font-weight:700;font-size:.95rem;padding:14px;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:10px;margin-top:8px;transition:background .15s, transform .1s}
+  .btn:hover{background:#15803d}.btn:active{transform:scale(.99)}
+  .btn:disabled{background:#86efac;cursor:wait}
+  .btn.wa{background:#25d366}.btn.wa:hover{background:#1ebe5b}
+  .btn.ghost{background:#fff;color:var(--hijau-gelap);border:1px solid var(--garis)}
+
+  .sejarah{margin-top:22px}
+  .sejarah ul{list-style:none}
+  .sejarah li{display:flex;justify-content:space-between;gap:12px;font-size:.76rem;padding:9px 0;border-bottom:1px dashed var(--garis)}
+  .sejarah li span:last-child{color:var(--kelabu);white-space:nowrap}
+  .status{font-size:.64rem;font-weight:700;border-radius:99px;padding:2px 8px;margin-left:6px;background:#fef3c7;color:#92400e}
+  .status.lulus{background:#d1fae5;color:#065f46}.status.tolak{background:#fee2e2;color:#991b1b}
+
+  .done{text-align:center}
+  .done .tick{width:64px;height:64px;border-radius:50%;background:#d1fae5;color:var(--hijau);display:grid;place-items:center;font-size:1.8rem;margin:0 auto 14px}
+  .done h2{font-size:1.2rem;color:var(--hijau-gelap)}
+  .done p{font-size:.85rem;color:var(--kelabu);margin:6px 0 18px}
+  .notice{background:#fef3c7;color:#92400e;font-size:.8rem;border-radius:10px;padding:12px 14px;margin-bottom:18px}
+  footer{text-align:center;font-size:.7rem;color:var(--kelabu);margin-top:28px}
+  @keyframes naik{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media(max-width:520px){.card{padding:22px 18px}.row{grid-template-columns:1fr;gap:0}h1{font-size:1.5rem}.baki{gap:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="logo" src="assets/logo.png" alt="Logo PAS Kawasan Bakri">
+    <h1 id="tajuk">Permohonan Cuti Digital</h1>
+    <p class="sub" id="subtajuk">Sistem Automasi Pejabat Pintar</p>
+  </header>
+
+  <div class="baki-wrap" id="bakiWrap">
+    <span class="label-pill">BAKI CUTI TERKINI</span>
+    <div class="baki">
+      <div class="baki-card" style="--c:var(--hijau)"><small>TAHUNAN</small><b id="bTahunan">-</b></div>
+      <div class="baki-card" style="--c:var(--kuning)"><small>SAKIT</small><b id="bSakit">-</b></div>
+      <div class="baki-card" style="--c:var(--biru)"><small>LAIN-LAIN</small><b id="bLain">-</b></div>
+    </div>
+  </div>
+
+  <div class="card" id="borang">
+    <div class="notice hide" id="noApi"><i class="fa-solid fa-triangle-exclamation"></i> Sistem belum disambung ke pangkalan data. Admin perlu isi <b>API_URL</b> dalam <code>config.js</code>.</div>
+
+    <div class="sec"><i class="fa-solid fa-id-card"></i> Verifikasi Kakitangan</div>
+    <div class="f">
+      <label for="ic">No. Kad Pengenalan</label>
+      <input id="ic" inputmode="numeric" maxlength="14" placeholder="Contoh: 900101015566" autocomplete="off">
+      <div class="hint" id="icHint"></div>
+    </div>
+
+    <form id="form" class="hide" novalidate>
+      <div class="sec"><i class="fa-solid fa-user-pen"></i> Maklumat Peribadi</div>
+      <div class="row">
+        <div class="f"><label>Nama Penuh</label><input id="nama" readonly></div>
+        <div class="f"><label>Emel Rasmi</label><input id="emel" readonly placeholder="Tiada emel direkod"></div>
+      </div>
+
+      <div class="sec"><i class="fa-solid fa-calendar-days"></i> Butiran Cuti</div>
+      <div class="f">
+        <label for="jenis">Jenis Cuti</label>
+        <select id="jenis" required><option value="">-- Sila Pilih Jenis Cuti --</option></select>
+      </div>
+      <div class="row">
+        <div class="f"><label for="mula">Tarikh Mula</label><input type="date" id="mula" required></div>
+        <div class="f"><label for="tamat">Tarikh Tamat</label><input type="date" id="tamat" required></div>
+      </div>
+      <div class="hari" id="hari"></div>
+      <div class="f">
+        <label for="sebab">Sebab</label>
+        <textarea id="sebab" placeholder="Sila berikan alasan permohonan..." required></textarea>
+        <div class="hint err" id="formErr"></div>
+      </div>
+      <button class="btn" id="hantar" type="submit"><i class="fa-solid fa-paper-plane"></i> Hantar &amp; Jana PDF ke WhatsApp</button>
+
+      <div class="sejarah hide" id="sejarah">
+        <div class="sec"><i class="fa-solid fa-clock-rotate-left"></i> Permohonan Terdahulu</div>
+        <ul id="sejarahList"></ul>
+      </div>
+    </form>
+  </div>
+
+  <div class="card done hide" id="siap">
+    <div class="tick"><i class="fa-solid fa-check"></i></div>
+    <h2>Permohonan Berjaya Dihantar</h2>
+    <p id="siapTeks">Borang PDF telah dijana. Tekan butang di bawah untuk hantar ke WhatsApp.</p>
+    <button class="btn wa" id="btnWa"><i class="fa-brands fa-whatsapp"></i> Hantar ke WhatsApp</button>
+    <button class="btn ghost" id="btnPdf"><i class="fa-solid fa-file-pdf"></i> Lihat PDF</button>
+    <button class="btn ghost" id="btnBaru"><i class="fa-solid fa-rotate-left"></i> Permohonan Baru</button>
+  </div>
+
+  <footer>© <span id="thn"></span> <span id="org">PAS Kawasan Bakri</span> · Markaz PAS Kawasan Bakri, Kg. Jeram Masjid, Muar</footer>
+</div>
+
+<script src="config.js"></script>
+<script>
+(function(){
+  const C = window.BORANG_CONFIG || {};
+  const $ = id => document.getElementById(id);
+  const el = { ic:$('ic'), icHint:$('icHint'), form:$('form'), nama:$('nama'), emel:$('emel'), jenis:$('jenis'),
+    mula:$('mula'), tamat:$('tamat'), sebab:$('sebab'), hari:$('hari'), err:$('formErr'), btn:$('hantar') };
+  let staf = null, hasil = null, lookupSeq = 0;
+
+  $('tajuk').textContent = C.TAJUK || 'Permohonan Cuti Digital';
+  $('subtajuk').textContent = C.SUBTAJUK || '';
+  $('org').textContent = C.ORG_NAMA || '';
+  $('thn').textContent = new Date().getFullYear();
+  (C.JENIS_CUTI || []).forEach(j => el.jenis.add(new Option(j, j)));
+  if (!C.API_URL) $('noApi').classList.remove('hide');
+
+  const bersih = v => String(v||'').replace(/\D/g,'');
+  const fmt = d => { const [y,m,dd] = d.split('-'); return `${dd}/${m}/${y}`; };
+  const kiraHari = (a,b) => Math.round((new Date(b) - new Date(a)) / 864e5) + 1;
+
+  async function api(params, body){
+    if (!C.API_URL) throw new Error('API_URL belum ditetapkan dalam config.js');
+    const url = C.API_URL + '?' + new URLSearchParams(params);
+    const res = body
+      ? await fetch(C.API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(body) })
+      : await fetch(url);
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.mesej || 'Ralat tidak diketahui');
+    return data;
+  }
+
+  function reset(){
+    staf = null; el.form.classList.add('hide'); $('bakiWrap').classList.remove('show');
+  }
+
+  el.ic.addEventListener('input', async () => {
+    const ic = bersih(el.ic.value);
+    el.ic.value = ic;
+    el.icHint.className = 'hint'; el.icHint.textContent = '';
+    if (ic.length < 12) { reset(); return; }
+    const seq = ++lookupSeq;
+    el.icHint.textContent = 'Menyemak rekod kakitangan...';
+    try {
+      const d = await api({ action:'semak', ic });
+      if (seq !== lookupSeq) return;
+      staf = d.staf;
+      el.nama.value = staf.nama; el.emel.value = staf.emel || '';
+      $('bTahunan').textContent = staf.baki.tahunan; $('bSakit').textContent = staf.baki.sakit; $('bLain').textContent = staf.baki.lain;
+      $('bakiWrap').classList.add('show'); el.form.classList.remove('hide');
+      el.icHint.className = 'hint ok'; el.icHint.textContent = 'Rekod disahkan.';
+      paparSejarah(d.sejarah || []);
+    } catch(e) {
+      if (seq !== lookupSeq) return;
+      reset(); el.icHint.className = 'hint err'; el.icHint.textContent = e.message;
+    }
+  });
+
+  function paparSejarah(list){
+    const ul = $('sejarahList'); ul.innerHTML = '';
+    if (!list.length) { $('sejarah').classList.add('hide'); return; }
+    list.forEach(s => {
+      const li = document.createElement('li');
+      const st = (s.status||'').toLowerCase();
+      const cls = st.includes('lulus') && !st.includes('tidak') ? 'lulus' : (st.includes('tolak')||st.includes('tidak') ? 'tolak' : '');
+      li.innerHTML = `<span>${s.jenis}<span class="status ${cls}"></span></span><span>${fmt(s.mula)}${s.tamat!==s.mula?' – '+fmt(s.tamat):''}</span>`;
+      li.querySelector('.status').textContent = s.status || 'Menunggu';
+      ul.appendChild(li);
+    });
+    $('sejarah').classList.remove('hide');
+  }
+
+  function semakTarikh(){
+    if (el.mula.value) el.tamat.min = el.mula.value;
+    if (el.mula.value && el.tamat.value && el.tamat.value >= el.mula.value) {
+      const n = kiraHari(el.mula.value, el.tamat.value);
+      el.hari.textContent = `Tempoh cuti: ${n} hari`; el.hari.style.display = 'block';
+    } else el.hari.style.display = 'none';
+  }
+  el.mula.addEventListener('change', () => { if (!el.tamat.value || el.tamat.value < el.mula.value) el.tamat.value = el.mula.value; semakTarikh(); });
+  el.tamat.addEventListener('change', semakTarikh);
+
+  el.form.addEventListener('submit', async ev => {
+    ev.preventDefault(); el.err.textContent = '';
+    if (!staf) return;
+    if (!el.jenis.value) return el.err.textContent = 'Sila pilih jenis cuti.';
+    if (!el.mula.value || !el.tamat.value) return el.err.textContent = 'Sila isi tarikh mula dan tamat.';
+    if (el.tamat.value < el.mula.value) return el.err.textContent = 'Tarikh tamat tidak boleh sebelum tarikh mula.';
+    if (el.sebab.value.trim().length < 3) return el.err.textContent = 'Sila nyatakan sebab permohonan.';
+
+    el.btn.disabled = true; el.btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sedang menjana PDF...';
+    try {
+      hasil = await api({}, { action:'hantar', ic: staf.ic, jenis: el.jenis.value, mula: el.mula.value, tamat: el.tamat.value, sebab: el.sebab.value.trim() });
+      $('borang').classList.add('hide'); $('bakiWrap').classList.remove('show'); $('siap').classList.remove('hide');
+      $('siapTeks').textContent = `${hasil.hari} hari ${el.jenis.value} (${fmt(el.mula.value)}${el.tamat.value!==el.mula.value?' – '+fmt(el.tamat.value):''}). Tekan butang di bawah untuk hantar ke WhatsApp.`;
+      window.scrollTo({ top:0, behavior:'smooth' });
+    } catch(e) {
+      el.err.textContent = e.message;
+    } finally {
+      el.btn.disabled = false; el.btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Hantar &amp; Jana PDF ke WhatsApp';
+    }
+  });
+
+  $('btnWa').addEventListener('click', () => {
+    if (!hasil) return;
+    const msg = `*PERMOHONAN CUTI STAFF*\n\nNama: ${staf.nama}\nJenis: ${hasil.jenis}\nTarikh: ${fmt(hasil.mula)}${hasil.tamat!==hasil.mula?' hingga '+fmt(hasil.tamat):''} (${hasil.hari} Hari)\nSebab: ${hasil.sebab}\n\nBorang PDF: ${hasil.pdfUrl}\n\nMohon pengesahan. Terima kasih.`;
+    const no = bersih(C.WA_NUMBER);
+    window.open(`https://wa.me/${no}?text=${encodeURIComponent(msg)}`, '_blank');
+  });
+  $('btnPdf').addEventListener('click', () => hasil && window.open(hasil.pdfUrl, '_blank'));
+  $('btnBaru').addEventListener('click', () => location.reload());
+})();
+</script>
+</body>
+</html>
